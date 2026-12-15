@@ -1,0 +1,48 @@
+menu "Wifi Configuration"
+
+    config ESP_WIFI_SSID
+        string "WiFi SSID"
+        default ""
+        help
+            SSID (network name) for the example to connect to.
+
+    config ESP_WIFI_PASSWORD
+        string "WiFi Password"
+        default ""
+        help
+            WiFi password (WPA or WPA2) for the example to use.
+
+    config ESP_WIFI_MAXIMUM_RETRY
+        int "Maximum retry"
+        default 5
+        help
+            Set the Maximum retry to avoid station reconnecting to the AP unlimited when the AP is really inexistent.
+    
+    config BROKER_URL
+        string "Broker URL"
+        default "mqtt://mqtt.eclipseprojects.io"
+        help
+            URL of the broker to connect to
+endmenu
+
+menu "Estacao meteorologica"
+
+    config ESTACAO_BOTAO_GPIO
+        int "GPIO do botao (ativo em nivel baixo)"
+        range 0 33
+        default 32
+
+    config ESTACAO_BUZZER_GPIO
+        int "GPIO do buzzer"
+        range 0 33
+        default 33
+
+    config ESTACAO_ENSAIO_BANCADA
+        bool "Executar ensaio de bancada na inicializacao"
+        default n
+        select FREERTOS_GENERATE_RUN_TIME_STATS
+        help
+            Registra metricas e percorre estados de alerta mudando os limites
+            durante a sessao. Ao terminar, restaura os limites padrao.
+
+endmenu
